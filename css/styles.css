@@ -23,12 +23,6 @@ body {
   line-height: 1.5;
 }
 
-/* =====================================================================
-   PARTE 2 (T02): PLANTILLA COMÚN · cabecera, menú y pie de página
-   Usa las variables de T01. El segundo valor de cada var() es un
-   "plan B" por si T01 les pone otro nombre: así nunca se rompe.
-   ===================================================================== */
-
 /* Contenedor centrado que limita el ancho en pantallas grandes */
 .contenedor {
   width: 100%;
