@@ -1,4 +1,27 @@
+:root {
+  --color-primario: #1f3a5f;      /* azul oscuro corporativo */
+  --color-secundario: #f2a541;    /* naranja para destacar */
+  --color-texto: #222222;
+  --color-fondo: #ffffff;
+  --color-claro: #ffffff;
+  --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ancho-max: 1100px;
+}
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente-base);
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  line-height: 1.5;
+}
 
 /* =====================================================================
    PARTE 2 (T02): PLANTILLA COMÚN · cabecera, menú y pie de página
