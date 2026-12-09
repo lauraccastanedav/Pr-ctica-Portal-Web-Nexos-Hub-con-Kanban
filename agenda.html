@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Solicita una visita o reserva un espacio en Nexos Hub.">
+  <title>Reservas · Nexos Hub</title>
+  <!-- Hoja de estilos única y común a las 4 páginas (ruta relativa) -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Enlace oculto para saltar el menú: lo usan las personas que navegan con teclado o lector de pantalla.
+       Aparece al pulsar Tab nada más entrar en la página. -->
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- ===================== INICIO PLANTILLA COMÚN: CABECERA (T02) ===================== -->
+  <header class="cabecera">
+    <div class="contenedor cabecera__interior">
+
+      <!-- Logotipo / nombre del sitio: siempre lleva a la página de inicio -->
+      <a class="logo" href="index.html">Nexos<span>Hub</span></a>
+
+      <!-- Menú principal. aria-label le da un nombre para los lectores de pantalla -->
+      <nav class="menu" aria-label="Menú principal">
+
+        <!-- Menú responsive SIN JavaScript: la casilla oculta guarda si el menú está abierto o cerrado
+             y la etiqueta <label> hace de botón "Menú" (solo se ve en móvil) -->
+        <input class="menu__casilla" type="checkbox" id="menu-casilla">
+        <label class="menu__boton" for="menu-casilla">
+          <span class="menu__icono" aria-hidden="true"></span>
+          Menú
+        </label>
+
+        <!-- Enlaces relativos a las 4 páginas. aria-current="page" marca la página en la que estamos -->
+        <ul class="menu__lista">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="espacios.html">Espacios y Tarifas</a></li>
+          <li><a href="eventos.html">Agenda Tech</a></li>
+          <li><a href="contacto.html" aria-current="page">Reservas</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+  <!-- ===================== FIN PLANTILLA COMÚN: CABECERA ===================== -->
+
+
+  <!-- Contenido propio de cada página (lo rellenan otras tarjetas del Kanban) -->
+  <main id="contenido" class="contenedor">
+    <h1>Reservas</h1>
+    <p>Contenido de la página en construcción.</p>
+  </main>
+
+
+  <!-- ===================== INICIO PLANTILLA COMÚN: PIE DE PÁGINA (T02) ===================== -->
+  <footer class="pie">
+    <div class="contenedor pie__interior">
+
+      <!-- Bloque 1: quiénes somos -->
+      <section class="pie__bloque" aria-labelledby="pie-sobre">
+        <h2 id="pie-sobre">Nexos Hub</h2>
+        <p>Coworking y formación tecnológica en un mismo espacio.</p>
+      </section>
+
+      <!-- Bloque 2: datos de contacto. <address> es la etiqueta semántica para el contacto del sitio -->
+      <section class="pie__bloque" aria-labelledby="pie-contacto">
+        <h2 id="pie-contacto">Contacto</h2>
+        <address>
+          Calle de la Innovación, 12<br>
+          28001 Madrid<br>
+          Tel.: <a href="tel:+34910000000">910 000 000</a><br>
+          Correo: <a href="mailto:hola@nexoshub.es">hola@nexoshub.es</a>
+        </address>
+      </section>
+
+      <!-- Bloque 3: horario -->
+      <section class="pie__bloque" aria-labelledby="pie-horario">
+        <h2 id="pie-horario">Horario</h2>
+        <p>Lunes a viernes: 8:00 a 21:00<br>Sábados: 9:00 a 14:00</p>
+      </section>
+
+    </div>
+
+    <!-- Línea final de derechos -->
+    <p class="pie__copy">&copy; 2026 Nexos Hub. Todos los derechos reservados.</p>
+  </footer>
+  <!-- ===================== FIN PLANTILLA COMÚN: PIE DE PÁGINA ===================== -->
+
+</body>
+</html>
