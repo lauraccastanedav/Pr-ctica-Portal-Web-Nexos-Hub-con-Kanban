@@ -3,36 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Puestos fijos, despachos y salas de reuniones de Nexos Hub con sus tarifas.">
+  <meta name="description" content="Puestos flexibles, fijos, despachos y salas de reuniones de Nexos Hub con sus tarifas.">
   <title>Espacios y Tarifas · Nexos Hub</title>
-  <!-- Hoja de estilos única y común a las 4 páginas (ruta relativa) -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <!-- Enlace oculto para saltar el menú: lo usan las personas que navegan con teclado o lector de pantalla.
-       Aparece al pulsar Tab nada más entrar en la página. -->
   <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
 
-  <!-- ===================== INICIO PLANTILLA COMÚN: CABECERA (T02) ===================== -->
   <header class="cabecera">
     <div class="contenedor cabecera__interior">
-
-      <!-- Logotipo / nombre del sitio: siempre lleva a la página de inicio -->
       <a class="logo" href="index.html">Nexos<span>Hub</span></a>
 
-      <!-- Menú principal. aria-label le da un nombre para los lectores de pantalla -->
       <nav class="menu" aria-label="Menú principal">
-
-        <!-- Menú responsive SIN JavaScript: la casilla oculta guarda si el menú está abierto o cerrado
-             y la etiqueta <label> hace de botón "Menú" (solo se ve en móvil) -->
         <input class="menu__casilla" type="checkbox" id="menu-casilla">
         <label class="menu__boton" for="menu-casilla">
           <span class="menu__icono" aria-hidden="true"></span>
           Menú
         </label>
-
-        <!-- Enlaces relativos a las 4 páginas. aria-current="page" marca la página en la que estamos -->
         <ul class="menu__lista">
           <li><a href="index.html">Inicio</a></li>
           <li><a href="espacios.html" aria-current="page">Espacios y Tarifas</a></li>
@@ -40,31 +28,98 @@
           <li><a href="contacto.html">Reservas</a></li>
         </ul>
       </nav>
-
     </div>
   </header>
-  <!-- ===================== FIN PLANTILLA COMÚN: CABECERA ===================== -->
 
+  <main id="contenido">
+    <section class="cabecera-pagina">
+      <div class="contenedor">
+        <h1>Espacios y Tarifas</h1>
+        <p>Elige el espacio que mejor se adapta a tu forma de trabajar.</p>
+      </div>
+    </section>
 
-  <!-- Contenido propio de cada página (lo rellenan otras tarjetas del Kanban) -->
-  <main id="contenido" class="contenedor">
-    <h1>Espacios y Tarifas</h1>
-    <p>Contenido de la página en construcción.</p>
+    <section class="seccion contenedor" aria-labelledby="espacios-titulo">
+      <h2 id="espacios-titulo">Nuestros espacios</h2>
+      <div class="rejilla rejilla--4">
+        <article class="tarjeta">
+          <h3>Puesto flexible</h3>
+          <p>Siéntate donde quieras en la zona abierta. Ideal para freelance.</p>
+          <p class="tarjeta__dato">Capacidad: 1 persona</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Puesto fijo</h3>
+          <p>Tu mesa reservada siempre, con cajonera y taquilla con llave.</p>
+          <p class="tarjeta__dato">Capacidad: 1 persona</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Despacho privado</h3>
+          <p>Oficina cerrada para equipos pequeños, con ventana y climatización.</p>
+          <p class="tarjeta__dato">Capacidad: 2 a 6 personas</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Sala de reuniones</h3>
+          <p>Con pantalla de 65", videoconferencia y pizarra.</p>
+          <p class="tarjeta__dato">Capacidad: hasta 10 personas</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion seccion--gris" aria-labelledby="tarifas-titulo">
+      <div class="contenedor">
+        <h2 id="tarifas-titulo">Tarifas</h2>
+        <div class="tabla-scroll" tabindex="0" role="region" aria-labelledby="tarifas-titulo">
+          <table class="tabla">
+            <caption>Precios por espacio (IVA incluido)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Espacio</th>
+                <th scope="col">Por hora</th>
+                <th scope="col">Por día</th>
+                <th scope="col">Por mes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Puesto flexible</th>
+                <td>4 €</td>
+                <td>15 €</td>
+                <td>150 €</td>
+              </tr>
+              <tr>
+                <th scope="row">Puesto fijo</th>
+                <td>—</td>
+                <td>20 €</td>
+                <td>220 €</td>
+              </tr>
+              <tr>
+                <th scope="row">Despacho privado</th>
+                <td>12 €</td>
+                <td>60 €</td>
+                <td>750 €</td>
+              </tr>
+              <tr>
+                <th scope="row">Sala de reuniones</th>
+                <td>25 €</td>
+                <td>150 €</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="nota">¿Tienes dudas? <a href="contacto.html">Solicita una visita</a> y te asesoramos.</p>
+      </div>
+    </section>
+
   </main>
 
-
-  <!-- ===================== INICIO PLANTILLA COMÚN: PIE DE PÁGINA (T02) ===================== -->
   <footer class="pie">
     <div class="contenedor pie__interior">
-
-      <!-- Bloque 1: quiénes somos -->
-      <section class="pie__bloque" aria-labelledby="pie-sobre">
+      <section aria-labelledby="pie-sobre">
         <h2 id="pie-sobre">Nexos Hub</h2>
         <p>Coworking y formación tecnológica en un mismo espacio.</p>
       </section>
-
-      <!-- Bloque 2: datos de contacto. <address> es la etiqueta semántica para el contacto del sitio -->
-      <section class="pie__bloque" aria-labelledby="pie-contacto">
+      <section aria-labelledby="pie-contacto">
         <h2 id="pie-contacto">Contacto</h2>
         <address>
           Calle de la Innovación, 12<br>
@@ -73,19 +128,13 @@
           Correo: <a href="mailto:hola@nexoshub.es">hola@nexoshub.es</a>
         </address>
       </section>
-
-      <!-- Bloque 3: horario -->
-      <section class="pie__bloque" aria-labelledby="pie-horario">
+      <section aria-labelledby="pie-horario">
         <h2 id="pie-horario">Horario</h2>
         <p>Lunes a viernes: 8:00 a 21:00<br>Sábados: 9:00 a 14:00</p>
       </section>
-
     </div>
-
-    <!-- Línea final de derechos -->
     <p class="pie__copy">&copy; 2026 Nexos Hub. Todos los derechos reservados.</p>
   </footer>
-  <!-- ===================== FIN PLANTILLA COMÚN: PIE DE PÁGINA ===================== -->
 
 </body>
 </html>
