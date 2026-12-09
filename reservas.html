@@ -3,36 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Talleres y charlas tecnológicas próximas en Nexos Hub.">
+  <meta name="description" content="Talleres y charlas tecnológicas próximas en Nexos Hub y cómo llegar.">
   <title>Agenda Tech · Nexos Hub</title>
-  <!-- Hoja de estilos única y común a las 4 páginas (ruta relativa) -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <!-- Enlace oculto para saltar el menú: lo usan las personas que navegan con teclado o lector de pantalla.
-       Aparece al pulsar Tab nada más entrar en la página. -->
   <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
 
-  <!-- ===================== INICIO PLANTILLA COMÚN: CABECERA (T02) ===================== -->
   <header class="cabecera">
     <div class="contenedor cabecera__interior">
-
-      <!-- Logotipo / nombre del sitio: siempre lleva a la página de inicio -->
       <a class="logo" href="index.html">Nexos<span>Hub</span></a>
 
-      <!-- Menú principal. aria-label le da un nombre para los lectores de pantalla -->
       <nav class="menu" aria-label="Menú principal">
-
-        <!-- Menú responsive SIN JavaScript: la casilla oculta guarda si el menú está abierto o cerrado
-             y la etiqueta <label> hace de botón "Menú" (solo se ve en móvil) -->
         <input class="menu__casilla" type="checkbox" id="menu-casilla">
         <label class="menu__boton" for="menu-casilla">
           <span class="menu__icono" aria-hidden="true"></span>
           Menú
         </label>
-
-        <!-- Enlaces relativos a las 4 páginas. aria-current="page" marca la página en la que estamos -->
         <ul class="menu__lista">
           <li><a href="index.html">Inicio</a></li>
           <li><a href="espacios.html">Espacios y Tarifas</a></li>
@@ -40,31 +28,86 @@
           <li><a href="contacto.html">Reservas</a></li>
         </ul>
       </nav>
-
     </div>
   </header>
-  <!-- ===================== FIN PLANTILLA COMÚN: CABECERA ===================== -->
 
+  <main id="contenido">
+    <section class="cabecera-pagina">
+      <div class="contenedor">
+        <h1>Agenda Tech</h1>
+        <p>Talleres y charlas abiertas para miembros y público general.</p>
+      </div>
+    </section>
 
-  <!-- Contenido propio de cada página (lo rellenan otras tarjetas del Kanban) -->
-  <main id="contenido" class="contenedor">
-    <h1>Agenda Tech</h1>
-    <p>Contenido de la página en construcción.</p>
+    <section class="seccion contenedor" aria-labelledby="agenda-titulo">
+      <h2 id="agenda-titulo">Próximos eventos</h2>
+      <ol class="agenda">
+        <li>
+          <article class="evento">
+            <p class="etiqueta etiqueta--taller">Taller</p>
+            <h3>Introducción a Git y GitHub</h3>
+            <p><time datetime="2027-01-14T18:00">Jueves 14 de enero, 18:00</time> · 2 horas</p>
+            <p>Aprende a trabajar en equipo con ramas, commits y pull requests.</p>
+          </article>
+        </li>
+        <li>
+          <article class="evento">
+            <p class="etiqueta etiqueta--charla">Charla</p>
+            <h3>IA generativa para desarrolladores</h3>
+            <p><time datetime="2027-01-21T19:00">Jueves 21 de enero, 19:00</time> · 1 hora</p>
+            <p>Casos reales de uso de la IA en el día a día de un programador.</p>
+          </article>
+        </li>
+        <li>
+          <article class="evento">
+            <p class="etiqueta etiqueta--taller">Taller</p>
+            <h3>Diseño responsive con CSS Grid</h3>
+            <p><time datetime="2027-01-28T18:00">Jueves 28 de enero, 18:00</time> · 2 horas</p>
+            <p>Maqueta una web que se adapta a móvil, tablet y escritorio.</p>
+          </article>
+        </li>
+        <li>
+          <article class="evento">
+            <p class="etiqueta etiqueta--networking">Networking</p>
+            <h3>Afterwork de la comunidad</h3>
+            <p><time datetime="2027-02-05T20:00">Viernes 5 de febrero, 20:00</time> · 2 horas</p>
+            <p>Presenta tu proyecto en 3 minutos y conoce a otros miembros.</p>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section class="seccion seccion--gris" aria-labelledby="multimedia-titulo">
+      <div class="contenedor">
+        <h2 id="multimedia-titulo">Cómo llegar y conócenos</h2>
+        <div class="rejilla rejilla--2">
+          <div>
+            <h3>Ubicación</h3>
+            <div class="video-responsive">
+              <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-3.7120%2C40.4120%2C-3.6960%2C40.4220&amp;layer=mapnik&amp;marker=40.4168%2C-3.7038" title="Mapa de ubicación de Nexos Hub" loading="lazy"></iframe>
+            </div>
+            <p>Metro Sol (líneas 1, 2 y 3). Parking público a 200 m.</p>
+          </div>
+          <div>
+            <h3>Vídeo de presentación</h3>
+            <div class="video-responsive">
+              <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Vídeo de presentación de Nexos Hub" loading="lazy" allowfullscreen></iframe>
+            </div>
+            <p>Recorre nuestras instalaciones en menos de 2 minutos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-
-  <!-- ===================== INICIO PLANTILLA COMÚN: PIE DE PÁGINA (T02) ===================== -->
   <footer class="pie">
     <div class="contenedor pie__interior">
-
-      <!-- Bloque 1: quiénes somos -->
-      <section class="pie__bloque" aria-labelledby="pie-sobre">
+      <section aria-labelledby="pie-sobre">
         <h2 id="pie-sobre">Nexos Hub</h2>
         <p>Coworking y formación tecnológica en un mismo espacio.</p>
       </section>
-
-      <!-- Bloque 2: datos de contacto. <address> es la etiqueta semántica para el contacto del sitio -->
-      <section class="pie__bloque" aria-labelledby="pie-contacto">
+      <section aria-labelledby="pie-contacto">
         <h2 id="pie-contacto">Contacto</h2>
         <address>
           Calle de la Innovación, 12<br>
@@ -73,19 +116,13 @@
           Correo: <a href="mailto:hola@nexoshub.es">hola@nexoshub.es</a>
         </address>
       </section>
-
-      <!-- Bloque 3: horario -->
-      <section class="pie__bloque" aria-labelledby="pie-horario">
+      <section aria-labelledby="pie-horario">
         <h2 id="pie-horario">Horario</h2>
         <p>Lunes a viernes: 8:00 a 21:00<br>Sábados: 9:00 a 14:00</p>
       </section>
-
     </div>
-
-    <!-- Línea final de derechos -->
     <p class="pie__copy">&copy; 2026 Nexos Hub. Todos los derechos reservados.</p>
   </footer>
-  <!-- ===================== FIN PLANTILLA COMÚN: PIE DE PÁGINA ===================== -->
 
 </body>
 </html>
