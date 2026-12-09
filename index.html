@@ -3,35 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Espacio de coworking y formación tecnológica: puestos, despachos, salas y talleres.">
+  <meta name="description" content="Espacio de coworking y formación tecnológica en Madrid: puestos, despachos, salas y talleres.">
   <title>Nexos Hub · Coworking y formación tecnológica</title>
+  <!-- Hoja de estilos única y común a las 4 páginas (ruta relativa) -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <!-- Enlace oculto para saltar el menú: lo usan las personas que navegan con teclado o lector de pantalla.
-       Aparece al pulsar Tab nada más entrar en la página. -->
+  <!-- Enlace oculto para saltar el menú (teclado / lector de pantalla). Aparece al pulsar Tab -->
   <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
 
-  <!-- ===================== INICIO PLANTILLA COMÚN: CABECERA (T02) ===================== -->
+  <!-- ========== PLANTILLA COMÚN: CABECERA (T02) ========== -->
   <header class="cabecera">
     <div class="contenedor cabecera__interior">
-
-      <!-- Logotipo / nombre del sitio: siempre lleva a la página de inicio -->
+      <!-- Logotipo: siempre lleva a la página de inicio -->
       <a class="logo" href="index.html">Nexos<span>Hub</span></a>
 
-      <!-- Menú principal. aria-label le da un nombre para los lectores de pantalla -->
+      <!-- Menú principal. aria-label le da nombre para lectores de pantalla -->
       <nav class="menu" aria-label="Menú principal">
-
-        <!-- Menú responsive SIN JavaScript: la casilla oculta guarda si el menú está abierto o cerrado
-             y la etiqueta <label> hace de botón "Menú" (solo se ve en móvil) -->
+        <!-- Menú responsive SIN JavaScript: la casilla oculta guarda si el menú está abierto
+             y el label hace de botón "Menú" (solo visible en móvil) -->
         <input class="menu__casilla" type="checkbox" id="menu-casilla">
         <label class="menu__boton" for="menu-casilla">
           <span class="menu__icono" aria-hidden="true"></span>
           Menú
         </label>
-
-        <!-- Enlaces relativos a las 4 páginas. aria-current="page" marca la página en la que estamos -->
+        <!-- Enlaces relativos. aria-current="page" marca la página actual -->
         <ul class="menu__lista">
           <li><a href="index.html" aria-current="page">Inicio</a></li>
           <li><a href="espacios.html">Espacios y Tarifas</a></li>
@@ -39,55 +36,116 @@
           <li><a href="contacto.html">Reservas</a></li>
         </ul>
       </nav>
-
     </div>
   </header>
-  <!-- ===================== FIN PLANTILLA COMÚN: CABECERA ===================== -->
+  <!-- ========== FIN CABECERA ========== -->
 
-
-  <!-- Contenido propio de la página de inicio (T03: Hero y servicios) -->
   <main id="contenido">
-
-    <!-- Banner principal (Hero) con llamada a la acción -->
+    <!-- ===== T03: SECCIÓN HERO (banner principal con llamada a la acción) ===== -->
     <section class="hero" aria-labelledby="hero-titulo">
       <div class="contenedor hero__interior">
-        <p class="hero__etiqueta">Coworking y formación tecnológica</p>
-        <h1 id="hero-titulo">Un espacio diseñado para construir, aprender y colaborar en tecnología</h1>
-        <p class="hero__texto">
-          Puestos flexibles, despachos privados, salas de reuniones y talleres técnicos en un entorno pensado para desarrolladores, equipos digitales y startups.
-        </p>
-        <div class="hero__acciones">
-          <a class="boton boton--primario" href="contacto.html">Reserva tu visita o puesto</a>
-          <a class="boton boton--secundario" href="espacios.html">Ver espacios y tarifas</a>
+        <h1 id="hero-titulo">Trabaja, aprende y conecta en Nexos Hub</h1>
+        <p class="hero__texto">Un espacio de coworking con formación tecnológica en pleno centro de Madrid. Puestos flexibles, despachos privados y talleres cada semana.</p>
+        <!-- Llamada a la acción (CTA): lleva a la página de reservas -->
+        <a class="boton" href="contacto.html">Reserva tu visita gratis</a>
+      </div>
+    </section>
+
+    <!-- ===== T03: SERVICIOS / VENTAJAS (3 bloques article) ===== -->
+    <section class="seccion contenedor" aria-labelledby="ventajas-titulo">
+      <h2 id="ventajas-titulo">¿Por qué Nexos Hub?</h2>
+      <div class="rejilla rejilla--3">
+        <!-- article: cada ventaja es un contenido independiente que tiene sentido por sí solo -->
+        <article class="tarjeta">
+          <h3>Flexibilidad total</h3>
+          <p>Paga por horas, días o meses. Sin permanencia y con acceso de lunes a sábado.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Formación incluida</h3>
+          <p>Talleres y charlas de programación, diseño e IA gratis para los miembros.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Comunidad tech</h3>
+          <p>Conoce a otros profesionales, comparte proyectos y encuentra colaboradores.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== T04: GALERÍA DE INSTALACIONES (figure + figcaption) ===== -->
+    <section class="seccion seccion--gris" aria-labelledby="galeria-titulo">
+      <div class="contenedor">
+        <h2 id="galeria-titulo">Nuestras instalaciones</h2>
+        <div class="rejilla rejilla--3">
+          <!-- figure agrupa la imagen con su pie de foto (figcaption).
+               width/height evitan saltos al cargar; loading="lazy" carga la imagen solo cuando hace falta -->
+          <figure class="foto">
+            <img src="img/zona-coworking.svg" alt="Zona abierta de coworking con mesas compartidas y ordenadores" width="600" height="400" loading="lazy">
+            <figcaption>Zona abierta de coworking</figcaption>
+          </figure>
+          <figure class="foto">
+            <img src="img/sala-reuniones.svg" alt="Sala de reuniones con mesa grande y pantalla" width="600" height="400" loading="lazy">
+            <figcaption>Sala de reuniones equipada</figcaption>
+          </figure>
+          <figure class="foto">
+            <img src="img/aula-formacion.svg" alt="Aula de formación con sillas en filas frente a una pantalla" width="600" height="400" loading="lazy">
+            <figcaption>Aula de formación</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Servicios: 3 bloques <article> de ventajas del espacio -->
-    <section class="servicios contenedor" aria-labelledby="servicios-titulo">
-      <div class="servicios__cabecera">
-        <h2 id="servicios-titulo">Ventajas de trabajar en Nexos Hub</h2>
-        <p>Todo lo que necesitas en el día a día para avanzar en tus proyectos sin fricciones.</p>
+    <!-- ===== T04: TESTIMONIOS (2 reseñas) ===== -->
+    <section class="seccion contenedor" aria-labelledby="testimonios-titulo">
+      <h2 id="testimonios-titulo">Lo que dicen de nosotros</h2>
+      <div class="rejilla rejilla--2">
+        <!-- blockquote = cita de otra persona; su autor va en figcaption -->
+        <figure class="testimonio">
+          <blockquote>
+            <p>«Desde que trabajo en Nexos Hub soy mucho más productiva y he conocido a mi socio actual.»</p>
+          </blockquote>
+          <figcaption>Lucía M., desarrolladora web</figcaption>
+        </figure>
+        <figure class="testimonio">
+          <blockquote>
+            <p>«Los talleres de los jueves me han ayudado a aprender Git y Docker sin pagar cursos caros.»</p>
+          </blockquote>
+          <figcaption>Andrés P., estudiante de DAM</figcaption>
+        </figure>
       </div>
+    </section>
 
-      <div class="servicios__grid">
-        <article class="ventaja">
-          <h3>Infraestructura tecnológica de alto rendimiento</h3>
-          <p>
-            Fibra óptica simétrica de alta velocidad, puestos amplios con toma eléctrica accesible y salas preparadas para trabajo técnico y reuniones de equipo.
-          </p>
-        </article>
+  </main>
 
-        <article class="ventaja">
-          <h3>Formación práctica y agenda tech</h3>
-          <p>
-            Talleres, charlas y sesiones formativas sobre desarrollo, datos y herramientas digitales para mantener tus habilidades al día sin salir del hub.
-          </p>
-        </article>
+  <!-- ========== PLANTILLA COMÚN: PIE DE PÁGINA (T02) ========== -->
+  <footer class="pie">
+    <div class="contenedor pie__interior">
+      <!-- Bloque 1: quiénes somos -->
+      <section aria-labelledby="pie-sobre">
+        <h2 id="pie-sobre">Nexos Hub</h2>
+        <p>Coworking y formación tecnológica en un mismo espacio.</p>
+      </section>
+      <!-- Bloque 2: contacto. address = etiqueta semántica para el contacto del sitio -->
+      <section aria-labelledby="pie-contacto">
+        <h2 id="pie-contacto">Contacto</h2>
+        <address>
+          Calle de la Innovación, 12<br>
+          28001 Madrid<br>
+          Tel.: <a href="tel:+34910000000">910 000 000</a><br>
+          Correo: <a href="mailto:hola@nexoshub.es">hola@nexoshub.es</a>
+        </address>
+      </section>
+      <!-- Bloque 3: horario -->
+      <section aria-labelledby="pie-horario">
+        <h2 id="pie-horario">Horario</h2>
+        <p>Lunes a viernes: 8:00 a 21:00<br>Sábados: 9:00 a 14:00</p>
+      </section>
+    </div>
+    <p class="pie__copy">&copy; 2026 Nexos Hub. Todos los derechos reservados.</p>
+  </footer>
+  <!-- ========== FIN PIE DE PÁGINA ========== -->
 
-        <article class="ventaja">
-          <h3>Comunidad activa y flexibilidad total</h3>
-          <p>
+</body>
+</html>
             Conecta con otros profesionales del sector tecnológico y elige el formato que mejor encaja contigo: puestos flexibles, despachos o reservas puntuales.
           </p>
         </article>

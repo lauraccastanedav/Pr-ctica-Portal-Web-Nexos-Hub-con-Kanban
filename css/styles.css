@@ -1,11 +1,15 @@
 :root {
-  --color-primario: #1f3a5f;      /* azul oscuro corporativo */
-  --color-secundario: #f2a541;    /* naranja para destacar */
+  --color-primario: #1f3a5f;
+  --color-secundario: #f2a541;
   --color-texto: #222222;
   --color-fondo: #ffffff;
+  --color-gris: #f3f5f8;
+  --color-borde: #d5dbe3;
   --color-claro: #ffffff;
   --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ancho-max: 1100px;
+  --radio: 8px;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 *,
@@ -20,20 +24,41 @@ body {
   font-family: var(--fuente-base);
   color: var(--color-texto);
   background-color: var(--color-fondo);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-/* Contenedor centrado que limita el ancho en pantallas grandes */
+img,
+iframe {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  color: var(--color-primario);
+}
+
+h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); margin-bottom: 1.5rem; }
+h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+a {
+  color: var(--color-primario);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-secundario);
+  outline-offset: 2px;
+}
+
 .contenedor {
   width: 100%;
   max-width: var(--ancho-max, 1100px);
   margin: 0 auto;
-  padding-left: 1rem;            /* solo a los lados, para no pisar otros paddings */
+  padding-left: 1rem;
   padding-right: 1rem;
 }
 
-/* ---------- Enlace "Saltar al contenido" (accesibilidad) ---------- */
-/* Está fuera de la pantalla y solo aparece cuando recibe el foco con Tab */
 .saltar-contenido {
   position: absolute;
   left: -9999px;
@@ -49,16 +74,14 @@ body {
   color: #000000;
 }
 
-/* ---------- CABECERA ---------- */
 .cabecera {
   background-color: var(--color-primario, #1f3a5f);
   color: var(--color-claro, #ffffff);
 }
 
-/* Flexbox: logo a la izquierda y menú a la derecha */
 .cabecera__interior {
   display: flex;
-  flex-wrap: wrap;               /* permite que el menú baje a otra línea en móvil */
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   padding-top: 1rem;
@@ -76,12 +99,10 @@ body {
   color: var(--color-secundario, #f2a541);
 }
 
-/* ---------- MENÚ (versión MÓVIL primero: mobile first) ---------- */
 .cabecera__interior {
-  position: relative;            /* referencia para colocar el desplegable debajo */
+  position: relative;
 }
 
-/* La casilla se oculta visualmente pero sigue existiendo y se puede usar con teclado */
 .menu__casilla {
   position: absolute;
   opacity: 0;
@@ -89,7 +110,6 @@ body {
   height: 1px;
 }
 
-/* El botón "Menú" (es el <label> de la casilla) */
 .menu__boton {
   display: inline-flex;
   align-items: center;
@@ -101,7 +121,6 @@ body {
   font-weight: 600;
 }
 
-/* Icono de hamburguesa hecho solo con CSS (3 rayas) */
 .menu__icono,
 .menu__icono::before,
 .menu__icono::after {
@@ -122,14 +141,11 @@ body {
 .menu__icono::before { top: -6px; }
 .menu__icono::after  { top: 6px; }
 
-/* Si se llega al botón con el teclado, se ve un contorno */
 .menu__casilla:focus-visible + .menu__boton {
   outline: 3px solid var(--color-secundario, #f2a541);
   outline-offset: 2px;
 }
 
-/* La lista de enlaces está oculta en móvil... */
-/* Se coloca como desplegable justo debajo de la cabecera, a todo el ancho */
 .menu__lista {
   display: none;
   flex-direction: column;
@@ -143,7 +159,6 @@ body {
   background-color: var(--color-primario, #1f3a5f);
 }
 
-/* ...y se muestra cuando la casilla está marcada (al pulsar "Menú") */
 .menu__casilla:checked ~ .menu__lista {
   display: flex;
 }
@@ -161,26 +176,23 @@ body {
   color: var(--color-secundario, #f2a541);
 }
 
-/* Página actual: se marca en naranja y subrayada */
 .menu__lista a[aria-current="page"] {
   color: var(--color-secundario, #f2a541);
   font-weight: 700;
   text-decoration: underline;
 }
 
-/* ---------- MENÚ en PANTALLAS GRANDES (tablet y escritorio) ---------- */
 @media (min-width: 768px) {
-  /* En escritorio ya no hace falta el botón */
+
   .menu__boton {
     display: none;
   }
 
-  /* Los enlaces siempre visibles y en horizontal */
   .menu__lista {
     display: flex;
     flex-direction: row;
     gap: 1.5rem;
-    position: static;            /* vuelve a su sitio normal, al lado del logo */
+    position: static;
     padding: 0;
     background-color: transparent;
   }
@@ -191,21 +203,12 @@ body {
   }
 }
 
-/* ---------- CONTENIDO PRINCIPAL (mínimo para la prueba) ---------- */
-main {
-  padding-top: 2rem;
-  padding-bottom: 2rem;
-  min-height: 50vh;
-}
-
-/* ---------- PIE DE PÁGINA ---------- */
 .pie {
   background-color: var(--color-primario, #1f3a5f);
   color: var(--color-claro, #ffffff);
   padding-top: 2rem;
 }
 
-/* Grid: 1 columna en móvil, 3 columnas en pantallas grandes */
 .pie__interior {
   display: grid;
   grid-template-columns: 1fr;
@@ -225,7 +228,7 @@ main {
 }
 
 .pie address {
-  font-style: normal;           /* <address> sale en cursiva por defecto */
+  font-style: normal;
 }
 
 .pie a {
@@ -243,4 +246,266 @@ main {
   text-align: center;
   font-size: 0.9rem;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.seccion {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.seccion--gris {
+  background-color: var(--color-gris);
+}
+
+.cabecera-pagina {
+  background-color: var(--color-gris);
+  padding: 2.5rem 0;
+  border-bottom: 4px solid var(--color-secundario);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .rejilla--2,
+  .rejilla--3,
+  .rejilla--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .rejilla--3 { grid-template-columns: repeat(3, 1fr); }
+  .rejilla--4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+.tarjeta {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-top: 4px solid var(--color-secundario);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+}
+
+.tarjeta__dato {
+  margin-top: 1rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border: none;
+  border-radius: var(--radio);
+  background-color: var(--color-secundario);
+  color: #000000;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background-color: #e08f1f;
+}
+
+.nota {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--color-primario), #3a6ea5);
+  color: var(--color-claro);
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.hero h1 {
+  color: var(--color-claro);
+}
+
+.hero__texto {
+  max-width: 40rem;
+  margin: 1rem auto 2rem;
+  font-size: 1.15rem;
+}
+
+.foto {
+  background-color: var(--color-fondo);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.foto img {
+  width: 100%;
+  height: auto;
+}
+
+.foto figcaption {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.testimonio {
+  background-color: var(--color-gris);
+  border-left: 5px solid var(--color-secundario);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+}
+
+.testimonio blockquote {
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.testimonio figcaption {
+  margin-top: 0.75rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  background-color: var(--color-fondo);
+}
+
+.tabla caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.75rem;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-borde);
+  text-align: center;
+}
+
+.tabla thead th {
+  background-color: var(--color-primario);
+  color: var(--color-claro);
+}
+
+.tabla tbody th {
+  text-align: left;
+}
+
+.tabla tbody tr:nth-child(even) {
+  background-color: var(--color-gris);
+}
+
+.agenda {
+  list-style: none;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .agenda {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.evento {
+  height: 100%;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+}
+
+.evento time {
+  font-weight: 700;
+}
+
+.etiqueta {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.15rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.etiqueta--taller     { background-color: #d8ecff; color: #0b4a8b; }
+.etiqueta--charla     { background-color: #ffe9c7; color: #7a4a00; }
+.etiqueta--networking { background-color: #dff5e3; color: #1d6b2c; }
+
+.video-responsive {
+  margin-bottom: 0.75rem;
+}
+
+.video-responsive iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  border-radius: var(--radio);
+}
+
+.formulario {
+  max-width: 40rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.formulario fieldset {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.formulario legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.formulario label {
+  font-weight: 600;
+}
+
+.formulario input:not([type="radio"]):not([type="checkbox"]),
+.formulario select,
+.formulario textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #8a96a6;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.opcion label {
+  font-weight: 400;
+}
+
+.formulario input:user-invalid,
+.formulario select:user-invalid {
+  border-color: #c0392b;
+}
+
+.formulario .boton {
+  justify-self: start;
 }
