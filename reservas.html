@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Talleres y charlas tecnológicas próximas en Nexos Hub y cómo llegar.">
-  <title>Agenda Tech · Nexos Hub</title>
+  <meta name="description" content="Solicita una visita o reserva un espacio en Nexos Hub.">
+  <title>Reservas · Nexos Hub</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -24,8 +24,8 @@
         <ul class="menu__lista">
           <li><a href="index.html">Inicio</a></li>
           <li><a href="espacios.html">Espacios y Tarifas</a></li>
-          <li><a href="reservas.html" aria-current="page">Agenda Tech</a></li>
-          <li><a href="agenda.html">Reservas</a></li>
+          <li><a href="reservas.html">Agenda Tech</a></li>
+          <li><a href="agenda.html" aria-current="page">Reservas</a></li>
         </ul>
       </nav>
     </div>
@@ -34,69 +34,76 @@
   <main id="contenido">
     <section class="cabecera-pagina">
       <div class="contenedor">
-        <h1>Agenda Tech</h1>
-        <p>Talleres y charlas abiertas para miembros y público general.</p>
+        <h1>Reservas</h1>
+        <p>Solicita una visita o reserva tu espacio. Te respondemos en menos de 24 horas.</p>
       </div>
     </section>
 
-    <section class="seccion contenedor" aria-labelledby="agenda-titulo">
-      <h2 id="agenda-titulo">Próximos eventos</h2>
-      <ol class="agenda">
-        <li>
-          <article class="evento">
-            <p class="etiqueta etiqueta--taller">Taller</p>
-            <h3>Introducción a Git y GitHub</h3>
-            <p><time datetime="2027-01-14T18:00">Jueves 14 de enero, 18:00</time> · 2 horas</p>
-            <p>Aprende a trabajar en equipo con ramas, commits y pull requests.</p>
-          </article>
-        </li>
-        <li>
-          <article class="evento">
-            <p class="etiqueta etiqueta--charla">Charla</p>
-            <h3>IA generativa para desarrolladores</h3>
-            <p><time datetime="2027-01-21T19:00">Jueves 21 de enero, 19:00</time> · 1 hora</p>
-            <p>Casos reales de uso de la IA en el día a día de un programador.</p>
-          </article>
-        </li>
-        <li>
-          <article class="evento">
-            <p class="etiqueta etiqueta--taller">Taller</p>
-            <h3>Diseño responsive con CSS Grid</h3>
-            <p><time datetime="2027-01-28T18:00">Jueves 28 de enero, 18:00</time> · 2 horas</p>
-            <p>Maqueta una web que se adapta a móvil, tablet y escritorio.</p>
-          </article>
-        </li>
-        <li>
-          <article class="evento">
-            <p class="etiqueta etiqueta--networking">Networking</p>
-            <h3>Afterwork de la comunidad</h3>
-            <p><time datetime="2027-02-05T20:00">Viernes 5 de febrero, 20:00</time> · 2 horas</p>
-            <p>Presenta tu proyecto en 3 minutos y conoce a otros miembros.</p>
-          </article>
-        </li>
-      </ol>
-    </section>
+    <section class="seccion contenedor" aria-labelledby="form-titulo">
+      <h2 id="form-titulo">Formulario de solicitud</h2>
+      <p class="nota">Los campos marcados con * son obligatorios.</p>
 
-    <section class="seccion seccion--gris" aria-labelledby="multimedia-titulo">
-      <div class="contenedor">
-        <h2 id="multimedia-titulo">Cómo llegar y conócenos</h2>
-        <div class="rejilla rejilla--2">
-          <div>
-            <h3>Ubicación</h3>
-            <div class="video-responsive">
-              <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-3.7120%2C40.4120%2C-3.6960%2C40.4220&amp;layer=mapnik&amp;marker=40.4168%2C-3.7038" title="Mapa de ubicación de Nexos Hub" loading="lazy"></iframe>
-            </div>
-            <p>Metro Sol (líneas 1, 2 y 3). Parking público a 200 m.</p>
+      <form class="formulario" action="#" method="post">
+
+        <fieldset>
+          <legend>Datos personales</legend>
+
+          <label for="nombre">Nombre y apellidos *</label>
+          <input type="text" id="nombre" name="nombre" required minlength="3" autocomplete="name">
+
+          <label for="email">Correo electrónico *</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+
+          <label for="telefono">Teléfono *</label>
+          <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{9}" title="9 cifras sin espacios" autocomplete="tel">
+        </fieldset>
+
+        <fieldset>
+          <legend>Tu reserva</legend>
+
+          <label for="tipo">Tipo de solicitud *</label>
+          <select id="tipo" name="tipo" required>
+            <option value="">Elige una opción</option>
+            <option value="visita">Visita guiada gratuita</option>
+            <option value="flexible">Puesto flexible</option>
+            <option value="fijo">Puesto fijo</option>
+            <option value="despacho">Despacho privado</option>
+            <option value="sala">Sala de reuniones</option>
+          </select>
+
+          <label for="fecha">Fecha *</label>
+          <input type="date" id="fecha" name="fecha" required min="2026-12-01">
+
+          <label for="personas">Número de personas</label>
+          <input type="number" id="personas" name="personas" min="1" max="10" value="1">
+        </fieldset>
+
+        <fieldset>
+          <legend>Duración</legend>
+          <div class="opcion">
+            <input type="radio" id="dur-horas" name="duracion" value="horas" required>
+            <label for="dur-horas">Por horas</label>
           </div>
-          <div>
-            <h3>Vídeo de presentación</h3>
-            <div class="video-responsive">
-              <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Vídeo de presentación de Nexos Hub" loading="lazy" allowfullscreen></iframe>
-            </div>
-            <p>Recorre nuestras instalaciones en menos de 2 minutos.</p>
+          <div class="opcion">
+            <input type="radio" id="dur-dias" name="duracion" value="dias">
+            <label for="dur-dias">Por días</label>
           </div>
+          <div class="opcion">
+            <input type="radio" id="dur-meses" name="duracion" value="meses">
+            <label for="dur-meses">Por meses</label>
+          </div>
+        </fieldset>
+
+        <label for="mensaje">Comentarios</label>
+        <textarea id="mensaje" name="mensaje" rows="4" maxlength="500"></textarea>
+
+        <div class="opcion">
+          <input type="checkbox" id="privacidad" name="privacidad" required>
+          <label for="privacidad">Acepto la política de privacidad *</label>
         </div>
-      </div>
+
+        <button class="boton" type="submit">Enviar solicitud</button>
+      </form>
     </section>
 
   </main>
