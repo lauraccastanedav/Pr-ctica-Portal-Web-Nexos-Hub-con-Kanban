@@ -5,34 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Solicita una visita o reserva un espacio en Nexos Hub.">
   <title>Reservas · Nexos Hub</title>
-  <!-- Hoja de estilos única y común a las 4 páginas (ruta relativa) -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <!-- Enlace oculto para saltar el menú: lo usan las personas que navegan con teclado o lector de pantalla.
-       Aparece al pulsar Tab nada más entrar en la página. -->
   <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
 
-  <!-- ===================== INICIO PLANTILLA COMÚN: CABECERA (T02) ===================== -->
   <header class="cabecera">
     <div class="contenedor cabecera__interior">
-
-      <!-- Logotipo / nombre del sitio: siempre lleva a la página de inicio -->
       <a class="logo" href="index.html">Nexos<span>Hub</span></a>
 
-      <!-- Menú principal. aria-label le da un nombre para los lectores de pantalla -->
       <nav class="menu" aria-label="Menú principal">
-
-        <!-- Menú responsive SIN JavaScript: la casilla oculta guarda si el menú está abierto o cerrado
-             y la etiqueta <label> hace de botón "Menú" (solo se ve en móvil) -->
         <input class="menu__casilla" type="checkbox" id="menu-casilla">
         <label class="menu__boton" for="menu-casilla">
           <span class="menu__icono" aria-hidden="true"></span>
           Menú
         </label>
-
-        <!-- Enlaces relativos a las 4 páginas. aria-current="page" marca la página en la que estamos -->
         <ul class="menu__lista">
           <li><a href="index.html">Inicio</a></li>
           <li><a href="espacios.html">Espacios y Tarifas</a></li>
@@ -40,31 +28,93 @@
           <li><a href="contacto.html" aria-current="page">Reservas</a></li>
         </ul>
       </nav>
-
     </div>
   </header>
-  <!-- ===================== FIN PLANTILLA COMÚN: CABECERA ===================== -->
 
+  <main id="contenido">
+    <section class="cabecera-pagina">
+      <div class="contenedor">
+        <h1>Reservas</h1>
+        <p>Solicita una visita o reserva tu espacio. Te respondemos en menos de 24 horas.</p>
+      </div>
+    </section>
 
-  <!-- Contenido propio de cada página (lo rellenan otras tarjetas del Kanban) -->
-  <main id="contenido" class="contenedor">
-    <h1>Reservas</h1>
-    <p>Contenido de la página en construcción.</p>
+    <section class="seccion contenedor" aria-labelledby="form-titulo">
+      <h2 id="form-titulo">Formulario de solicitud</h2>
+      <p class="nota">Los campos marcados con * son obligatorios.</p>
+
+      <form class="formulario" action="#" method="post">
+
+        <fieldset>
+          <legend>Datos personales</legend>
+
+          <label for="nombre">Nombre y apellidos *</label>
+          <input type="text" id="nombre" name="nombre" required minlength="3" autocomplete="name">
+
+          <label for="email">Correo electrónico *</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+
+          <label for="telefono">Teléfono *</label>
+          <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{9}" title="9 cifras sin espacios" autocomplete="tel">
+        </fieldset>
+
+        <fieldset>
+          <legend>Tu reserva</legend>
+
+          <label for="tipo">Tipo de solicitud *</label>
+          <select id="tipo" name="tipo" required>
+            <option value="">Elige una opción</option>
+            <option value="visita">Visita guiada gratuita</option>
+            <option value="flexible">Puesto flexible</option>
+            <option value="fijo">Puesto fijo</option>
+            <option value="despacho">Despacho privado</option>
+            <option value="sala">Sala de reuniones</option>
+          </select>
+
+          <label for="fecha">Fecha *</label>
+          <input type="date" id="fecha" name="fecha" required min="2026-12-01">
+
+          <label for="personas">Número de personas</label>
+          <input type="number" id="personas" name="personas" min="1" max="10" value="1">
+        </fieldset>
+
+        <fieldset>
+          <legend>Duración</legend>
+          <div class="opcion">
+            <input type="radio" id="dur-horas" name="duracion" value="horas" required>
+            <label for="dur-horas">Por horas</label>
+          </div>
+          <div class="opcion">
+            <input type="radio" id="dur-dias" name="duracion" value="dias">
+            <label for="dur-dias">Por días</label>
+          </div>
+          <div class="opcion">
+            <input type="radio" id="dur-meses" name="duracion" value="meses">
+            <label for="dur-meses">Por meses</label>
+          </div>
+        </fieldset>
+
+        <label for="mensaje">Comentarios</label>
+        <textarea id="mensaje" name="mensaje" rows="4" maxlength="500"></textarea>
+
+        <div class="opcion">
+          <input type="checkbox" id="privacidad" name="privacidad" required>
+          <label for="privacidad">Acepto la política de privacidad *</label>
+        </div>
+
+        <button class="boton" type="submit">Enviar solicitud</button>
+      </form>
+    </section>
+
   </main>
 
-
-  <!-- ===================== INICIO PLANTILLA COMÚN: PIE DE PÁGINA (T02) ===================== -->
   <footer class="pie">
     <div class="contenedor pie__interior">
-
-      <!-- Bloque 1: quiénes somos -->
-      <section class="pie__bloque" aria-labelledby="pie-sobre">
+      <section aria-labelledby="pie-sobre">
         <h2 id="pie-sobre">Nexos Hub</h2>
         <p>Coworking y formación tecnológica en un mismo espacio.</p>
       </section>
-
-      <!-- Bloque 2: datos de contacto. <address> es la etiqueta semántica para el contacto del sitio -->
-      <section class="pie__bloque" aria-labelledby="pie-contacto">
+      <section aria-labelledby="pie-contacto">
         <h2 id="pie-contacto">Contacto</h2>
         <address>
           Calle de la Innovación, 12<br>
@@ -73,19 +123,13 @@
           Correo: <a href="mailto:hola@nexoshub.es">hola@nexoshub.es</a>
         </address>
       </section>
-
-      <!-- Bloque 3: horario -->
-      <section class="pie__bloque" aria-labelledby="pie-horario">
+      <section aria-labelledby="pie-horario">
         <h2 id="pie-horario">Horario</h2>
         <p>Lunes a viernes: 8:00 a 21:00<br>Sábados: 9:00 a 14:00</p>
       </section>
-
     </div>
-
-    <!-- Línea final de derechos -->
     <p class="pie__copy">&copy; 2026 Nexos Hub. Todos los derechos reservados.</p>
   </footer>
-  <!-- ===================== FIN PLANTILLA COMÚN: PIE DE PÁGINA ===================== -->
 
 </body>
 </html>
